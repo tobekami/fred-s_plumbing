@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: oklch(0.13 0.045 245);
+  --color-blue: oklch(0.52 0.20 235);
+  --color-blue-lt: oklch(0.65 0.18 230);
+  --color-blue-mid: oklch(0.22 0.07 240);
+  --color-brand-white: oklch(0.97 0.008 240);
+  
+  --font-bebas: var(--font-bebas);
+  --font-dm: var(--font-dm);
+
+  --animate-fade-up: fadeUp 0.8s 0.2s both;
+  --animate-fade-up-fast: fadeUp 0.6s 0.05s both;
+  --animate-bounce-typing: bounceTyping 1.2s infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-navy);
+  color: var(--color-brand-white);
+  font-family: var(--font-dm);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceTyping {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+/* Custom scrollbar for Reviews Track */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Scroll reveal utility classes mapped from HTML */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
 }
