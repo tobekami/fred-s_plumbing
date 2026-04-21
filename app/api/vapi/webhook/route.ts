@@ -7,13 +7,14 @@ const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY });
 /**
  * Uses Gemini to turn a raw Vapi transcript into a structured WhatsApp-ready summary.
  */
-async function generateCallSummary(transcript: string, userName: string): Promise<string> {
+async function generateCallSummary(transcript: string, userName: string, userPhone: string): Promise<string> {
   try {
     const prompt = `You are a dispatch assistant for Fred's Plumbing. A customer just finished a voice call with our AI receptionist.
 
 Read the transcript below and write a concise, WhatsApp-friendly dispatch summary for Fred (the business owner).
-Format it with these sections:
-- *Customer:* [name]
+Format it EXACTLY with these sections:
+- *Customer:* ${userName}
+- *Phone:* ${userPhone}
 - *Issue:* [1 sentence describing the plumbing problem]
 - *Urgency:* [Emergency / Routine / Quote Request]
 - *Address:* [if provided, else "Not provided"]
@@ -106,7 +107,7 @@ export async function POST(req: Request) {
 
       // Generate a proper Gemini summary instead of raw transcript dump
       console.log('[VAPI WEBHOOK]: Generating Gemini call summary...');
-      const summary = await generateCallSummary(transcript, userName);
+      const summary = await generateCallSummary(transcript, userName, userPhone);
 
       const twilioClient = twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
       const twilioNumber = process.env.TWILIO_WHATSAPP_NUMBER || '+14155238886';
